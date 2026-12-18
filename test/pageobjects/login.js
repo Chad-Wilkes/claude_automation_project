@@ -24,7 +24,6 @@ class LoginPage extends BasePage {
         await this.inputPassword.setValue(password);
         await this.btnSubmit.click();
 
-        // If the dashboard has not loaded in time, refresh the page once
         if (!(await this.dashboardExpect.waitForExist().catch(() => false))) {
             await browser.refresh();
         }

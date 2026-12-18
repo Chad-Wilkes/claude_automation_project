@@ -11,12 +11,10 @@ class InsightsPage extends BasePage {
         return $('span=Cases Overview');
     }
 
-    // The tile is two levels above its name; the first match on the page is the one in Cases Overview
     tile (tileName) {
         return $$(`span=${tileName}`)[0].parentElement().parentElement();
     }
 
-    // The number sits in the div right after the one holding the tile name
     tileValue (tileName) {
         return $$(`span=${tileName}`)[0].parentElement().nextElement();
     }
@@ -25,13 +23,11 @@ class InsightsPage extends BasePage {
         return $('span*=Total:');
     }
 
-    // The total text reads "Total: 17 Cases", so the number is the second word
     async totalCases () {
         const text = await this.totalCasesExpect.getText();
         return Number(text.split(' ')[1]);
     }
 
-    // Each legend entry reads "2 - Active"; this collects the number before the dash from every entry
     async statusCounts () {
         const counts = [];
         const entries = await $$('svg text');
@@ -44,7 +40,6 @@ class InsightsPage extends BasePage {
         return counts;
     }
 
-    // These tiles hold the name, the number and the unit; the tile is three levels above its name
     timeTile (tileName) {
         return $(`span=${tileName}`).parentElement().parentElement().parentElement();
     }
@@ -57,7 +52,6 @@ class InsightsPage extends BasePage {
         await this.combinedStatusesToggle.click();
     }
 
-    // Waits until the legend is shown (true) or hidden (false), because the chart redraws after the click
     async waitForLegend (shown) {
         await browser.waitUntil(async () => {
             const counts = await this.statusCounts();
@@ -65,7 +59,6 @@ class InsightsPage extends BasePage {
         });
     }
 
-    // Move the mouse off the tabs so a hover tooltip does not cover the next tab
     async moveMouseAway () {
         await this.pageTitle.moveTo();
     }
@@ -110,7 +103,6 @@ class InsightsPage extends BasePage {
         return $('[data-testid="time-period-filter-menu"]');
     }
 
-    // The page has two elements with this test id and only the first one opens the list
     get caseTypeFilter () {
         return $$('[data-testid="case-type-filter-menu"]')[0];
     }

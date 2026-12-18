@@ -39,7 +39,6 @@ describe('Cases search and views', () => {
         await expect(CasesPage.firstCaseRow).toHaveText(
             expect.stringContaining(CASE_NAME))
         const rows = await CasesPage.tableRows
-        // Row 0 is the header row, so start at 1
         for (let i = 1; i < rows.length; i++) {
             await expect(rows[i]).toHaveText(
                 expect.stringContaining(CASE_NAME))

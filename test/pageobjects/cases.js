@@ -31,7 +31,6 @@ class CasesPage extends BasePage {
         await this.searchInput.setValue(text);
     }
 
-    // Select all and delete, because clearValue() does not refresh the list
     async clearSearch () {
         await this.searchInput.click();
         await browser.keys(['Control', 'a']);

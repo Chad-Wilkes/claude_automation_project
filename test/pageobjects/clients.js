@@ -39,7 +39,6 @@ class ClientsPage extends BasePage {
         return $('[role="note"]');
     }
 
-    // Select all and delete, because clearValue() does not refresh the list
     async clearSearch () {
         await this.searchInput.click();
         await browser.keys(['Control', 'a']);

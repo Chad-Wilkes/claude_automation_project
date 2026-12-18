@@ -35,7 +35,6 @@ describe('Clients / 3rd Parties search', () => {
         await expect(ClientsPage.firstClientRow).toHaveText(
             expect.stringContaining(CLIENT_NAME))
         const rows = await ClientsPage.tableRows
-        // Row 0 is the header row, so start at 1
         for (let i = 1; i < rows.length; i++) {
             await expect(rows[i]).toHaveText(
                 expect.stringContaining(CLIENT_NAME))
@@ -63,7 +62,6 @@ describe('Clients / 3rd Parties search', () => {
         await expect(ClientsPage.firstClientRow).toHaveText(
             expect.stringContaining(CLIENT_NAME))
         const filteredRows = await ClientsPage.tableRows
-        // Row 0 is the header row, so start at 1
         for (let i = 1; i < filteredRows.length; i++) {
             await expect(filteredRows[i]).toHaveText(
                 expect.stringContaining(CLIENT_NAME))

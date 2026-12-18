@@ -25,7 +25,6 @@ describe('Insights', () => {
         for (const tileName of TILE_NAMES) {
             await expect(InsightsPage.tile(tileName)).toHaveText(
                 expect.stringContaining(tileName))
-            // stringMatching with ^\d+$ checks the value is only a number
             await expect(InsightsPage.tileValue(tileName)).toHaveText(
                 expect.stringMatching(/^\d+$/))
         }
