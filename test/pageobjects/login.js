@@ -1,0 +1,29 @@
+import { $ } from '@wdio/globals'
+import BasePage from './base.js';
+
+class LoginPage extends BasePage {
+
+    get inputUsername () {
+        return $('[name="username"]');
+    }
+
+    get inputPassword () {
+        return $('[name="password"]');
+    }
+
+    get btnSubmit () {
+        return $('[data-testid="login-submit"]');
+    }
+
+    async login (username, password) {
+        await this.inputUsername.setValue(username);
+        await this.inputPassword.setValue(password);
+        await this.btnSubmit.click();
+    }
+
+    homePage () {
+        return super.loginPage();
+    }
+}
+
+export default new LoginPage();

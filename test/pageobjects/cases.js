@@ -1,0 +1,27 @@
+import { $ } from '@wdio/globals'
+import BasePage from './base.js'
+
+class CasesPage extends BasePage {
+
+    get searchInput () {
+        return $('[data-testid="search-input"]');
+    }
+
+    get filtersButton () {
+        return $('[data-testid="cases-page-filters-button"]');
+    }
+
+    get createCaseButton () {
+        return $('[data-testid="cases-page-create-case-button"]');
+    }
+
+    get adminActionsButton () {
+        return $('[data-testid="cases-page-admin-actions-button"]');
+    }
+
+    get informationButton () {
+        return $('[aria-label="information"]');
+    }
+}
+
+export default new CasesPage();
