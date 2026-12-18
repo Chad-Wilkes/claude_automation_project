@@ -28,14 +28,24 @@ class InsightsPage extends BasePage {
         return Number(text.split(' ')[1]);
     }
 
-    async statusCounts () {
-        const counts = [];
+    async legendEntries () {
+        const legend = [];
         const entries = await $$('svg text');
         for (const entry of entries) {
-            const parts = (await entry.getText()).split(' - ');
+            const text = await entry.getText();
+            const parts = text.split(' - ');
             if (parts.length === 2 && !isNaN(Number(parts[0]))) {
-                counts.push(Number(parts[0]));
+                legend.push(text);
             }
+        }
+        return legend;
+    }
+
+    async statusCounts () {
+        const counts = [];
+        const legend = await this.legendEntries();
+        for (const text of legend) {
+            counts.push(Number(text.split(' - ')[0]));
         }
         return counts;
     }
@@ -97,10 +107,6 @@ class InsightsPage extends BasePage {
 
     async clickFinancialPerformanceTab () {
         await this.financialPerformanceTab.click();
-    }
-
-    get timePeriodFilter () {
-        return $('[data-testid="time-period-filter-menu"]');
     }
 
     get caseTypeFilter () {

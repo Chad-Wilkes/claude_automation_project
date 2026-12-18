@@ -5,6 +5,7 @@ import InsightsPage from '../pageobjects/insights.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
 
 const TILE_NAMES = ['Open Cases', 'New Cases', 'Completed', 'Closed']
+const STATUS_NAMES = ['New', 'Active', 'Completed', 'Removed', 'Unknown']
 const TIME_TILE_NAMES = ['Lead Time', 'Cycle Time']
 const BILLABLE_TILE_NAMES = ['Billable Hours', 'Non-billable Hours', 'Time Leakage', 'Billable Utilization Rate']
 
@@ -61,6 +62,10 @@ describe('Insights', () => {
 
     it('MTQA-6733 should show a Cases by Status total equal to the sum of its statuses', async () => {
         await expect(InsightsPage.totalCasesExpect).toBeDisplayed()
+        const legend = (await InsightsPage.legendEntries()).join(', ')
+        for (const statusName of STATUS_NAMES) {
+            await expect(legend).toContain(` - ${statusName}`)
+        }
         const counts = await InsightsPage.statusCounts()
         await expect(counts.length).toBeGreaterThan(0)
         let sum = 0

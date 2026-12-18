@@ -61,6 +61,10 @@ class CasesPage extends BasePage {
         return $('[data-testid="case-filter-clear-filters-button"]');
     }
 
+    get filterOptions () {
+        return $$('[data-testid^="case-filter-add-user-filter-button"]');
+    }
+
     get board () {
         return $('[data-testid="cases-board"]');
     }

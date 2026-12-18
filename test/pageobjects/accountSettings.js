@@ -3,6 +3,10 @@ import BasePage from './base.js'
 
 class AccountSettingsPage extends BasePage {
 
+    get errorExpect () {
+        return $('[role="alert"]');
+    }
+
     get accountInfoTab () {
         return $('[data-testid="account-settings-account-info-tab"]');
     }

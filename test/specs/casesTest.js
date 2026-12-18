@@ -62,6 +62,8 @@ describe('Cases search and views', () => {
         await expect(CasesPage.board).toBeDisplayed()
         await expect(CasesPage.firstBoardColumn).toBeExisting()
         await expect(CasesPage.headerCell('Case')).not.toBeExisting()
+        await expect(CasesPage.headerCell('Retained By')).not.toBeExisting()
+        await expect(CasesPage.headerCell('Status')).not.toBeExisting()
         await CasesPage.clickTableTab()
         await expect(CasesPage.tableTab).toHaveAttribute(
             'aria-selected', 'true')
@@ -78,6 +80,7 @@ describe('Cases search and views', () => {
         await expect(CasesPage.filtersButton).toHaveAttribute(
             'aria-expanded', 'true')
         await expect(CasesPage.clearFiltersButton).toBeDisplayed()
+        await expect(CasesPage.filterOptions).toBeElementsArrayOfSize({ gte: 1 })
         await browser.keys('Escape')
         await expect(CasesPage.clearFiltersButton).not.toBeExisting()
         await expect(CasesPage.filtersButton).toHaveAttribute(

@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, $$ } from '@wdio/globals'
 import BasePage from './base.js'
 
 class SideNav extends BasePage {
@@ -27,10 +27,6 @@ class SideNav extends BasePage {
         await this.casesLink.click();
     }
 
-    get recentCasesLink () {
-        return $('[data-testid="vert-nav-recent-cases"]');
-    }
-
     get clientsLink () {
         return $('[data-testid="vert-nav-clients-parties"]');
     }
@@ -53,6 +49,15 @@ class SideNav extends BasePage {
 
     async clickInsightsLink () {
         await this.insightsLink.click();
+    }
+
+    async navLabels () {
+        const labels = [];
+        const links = await $$('[data-testid^="vert-nav-"]:not([data-testid="vert-nav-collapse-button"])');
+        for (const link of links) {
+            labels.push(await link.getText());
+        }
+        return labels;
     }
 
     get accountSettingsLink () {

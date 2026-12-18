@@ -9,6 +9,8 @@ import DashboardPage from '../pageobjects/dashboard.js'
 import AccountSettingsPage from '../pageobjects/accountSettings.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
 
+const NAV_LABELS = ['Dashboard', 'Cases', 'Recent Cases', 'Clients', 'Templates', 'Insights', 'Account Settings']
+
 describe('Sidebar navigation', () => {
     it('should login with valid credentials', async () => {
         await browser.maximizeWindow()
@@ -20,7 +22,7 @@ describe('Sidebar navigation', () => {
     it('MTQA-6715 should open the Cases page from the sidebar', async () => {
         await SideNav.clickCasesLink()
         await expect(browser).toHaveUrl(
-            expect.stringContaining('/cases'))
+            expect.stringMatching(/\/cases$/))
         await expect(CasesPage.pageTitle).toBeExisting()
         await expect(CasesPage.searchInput).toBeExisting()
         await expect(CasesPage.createCaseButton).toBeExisting()
@@ -64,11 +66,18 @@ describe('Sidebar navigation', () => {
             'aria-label', 'Expand navigation')
         await expect(SideNav.casesLink).not.toHaveText(
             expect.stringContaining('Cases'))
+        const collapsedLabels = await SideNav.navLabels()
+        await expect(collapsedLabels.length).toBe(NAV_LABELS.length)
+        await expect(collapsedLabels.join('')).toBe('')
         await SideNav.clickCollapseButton()
         await expect(SideNav.collapseButton).toHaveAttribute(
             'aria-label', 'Collapse navigation')
         await expect(SideNav.casesLink).toHaveText(
             expect.stringContaining('Cases'))
+        const expandedLabels = await SideNav.navLabels()
+        for (const label of NAV_LABELS) {
+            await expect(expandedLabels).toContain(label)
+        }
     })
 
     it('MTQA-6735 should open the Dashboard page from the sidebar', async () => {
@@ -86,6 +95,7 @@ describe('Sidebar navigation', () => {
         await SideNav.clickAccountSettingsLink()
         await expect(browser).toHaveUrl(
             expect.stringContaining('/account/settings'))
+        await expect(AccountSettingsPage.errorExpect).not.toBeExisting()
         await expect(AccountSettingsPage.accountInfoTab).toBeExisting()
         await expect(AccountSettingsPage.accountInfoTab).toHaveText(
             expect.stringContaining('Account Info'))
