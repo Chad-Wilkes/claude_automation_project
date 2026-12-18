@@ -3,6 +3,10 @@ import BasePage from './base.js'
 
 class CasesPage extends BasePage {
 
+    get pageTitle () {
+        return $('span=Cases');
+    }
+
     get searchInput () {
         return $('[data-testid="search-input"]');
     }
