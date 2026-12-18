@@ -3,6 +3,10 @@ import BasePage from './base.js'
 
 class InsightsPage extends BasePage {
 
+    get pageTitle () {
+        return $('span=Insights');
+    }
+
     get caseOperationsTab () {
         return $('[data-testid="tab-insights-tabs-caseInsights"]');
     }

@@ -26,6 +26,18 @@ class CasesPage extends BasePage {
     get informationButton () {
         return $('[aria-label="information"]');
     }
+
+    get tableTab () {
+        return $('aria/Table');
+    }
+
+    get boardTab () {
+        return $('aria/Board');
+    }
+
+    headerCell (headerName) {
+        return $(`[role="columnheader"]=${headerName}`);
+    }
 }
 
 export default new CasesPage();

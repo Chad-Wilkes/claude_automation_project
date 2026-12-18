@@ -31,6 +31,8 @@ Test cases live in Jira project **MTQA**, issues **MTQA-6715 to MTQA-6742** (28 
 ## Code conventions (match the existing files)
 
 - Page objects use getters for elements (`get btnSubmit () { return $('...') }`) and `async` methods for actions.
+- **Spec files must not contain element actions or selectors.** No `.click()`, `.setValue()`, `.clearValue()`, `$()` or `$$()` in a spec. Every click, typing or other action on an element is an `async` method in the page object (`SideNav.clickCasesLink()`, `ClientsPage.searchFor(name)`), and every element is a getter there. Specs only call those methods and write `expect` assertions on page object getters. Page-level calls such as `browser.maximizeWindow()`, `browser.keys('Escape')`, `browser.back()` and `expect(browser).toHaveUrl(...)` are allowed in specs. When a test needs a new action, add the method to the page object first, then call it from the spec.
+- Start the first `it` of every spec file with `await browser.maximizeWindow()`. Tests fail when the window is not maximized.
 - Import `$` / `expect` from `@wdio/globals`. Always `await` every command. No `browser.pause()`; rely on WebdriverIO auto-waiting and `expect-webdriverio` matchers.
 - Specs use `describe` / `it`. Put the Jira key at the start of each test title, for example `it('MTQA-6715 should open the Cases page from the sidebar', ...)`, so every test traces back to its ticket.
 - **Every step of every Jira test case must be automated.** Keep test steps in the same order as the ticket's Test Steps and assert each item in its Expected Test Step Results.
