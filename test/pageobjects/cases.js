@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, $$, browser } from '@wdio/globals'
 import BasePage from './base.js'
 
 class CasesPage extends BasePage {
@@ -25,6 +25,65 @@ class CasesPage extends BasePage {
 
     get informationButton () {
         return $('[aria-label="information"]');
+    }
+
+    async searchFor (text) {
+        await this.searchInput.setValue(text);
+    }
+
+    // Select all and delete, because clearValue() does not refresh the list
+    async clearSearch () {
+        await this.searchInput.click();
+        await browser.keys(['Control', 'a']);
+        await browser.keys('Backspace');
+    }
+
+    get errorExpect () {
+        return $('[role="alert"]');
+    }
+
+    get boldMarkupExpect () {
+        return $('b');
+    }
+
+    get tableRows () {
+        return $$('[role="row"]');
+    }
+
+    get firstCaseRow () {
+        return $$('[role="row"]')[1];
+    }
+
+    async clickFiltersButton () {
+        await this.filtersButton.click();
+    }
+
+    get clearFiltersButton () {
+        return $('[data-testid="case-filter-clear-filters-button"]');
+    }
+
+    get board () {
+        return $('[data-testid="cases-board"]');
+    }
+
+    get firstBoardColumn () {
+        return $$('[data-testid^="cases-board-column"]')[0];
+    }
+
+    async clickBoardTab () {
+        await this.boardTab.click();
+    }
+
+    async clickTableTab () {
+        await this.tableTab.click();
+    }
+
+    async clickInformationButton () {
+        await this.informationButton.click();
+    }
+
+    get informationTextExpect () {
+        return $('[role="note"]');
     }
 
     get tableTab () {
