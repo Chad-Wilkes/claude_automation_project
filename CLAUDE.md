@@ -46,7 +46,7 @@ Improvements that simplify or strengthen the automation are welcome, such as a s
 
 - Suggest the change and explain it in plain language first: what problem it solves, what the code does step by step, and what the simpler alternative would be. Wait for the student to agree before adding it.
 - Keep each improvement small and use only features already in the project's style (classes, getters, `async` / `await`, simple functions). Do not add TypeScript, extra libraries, decorators, custom test runners or deep inheritance.
-- Add a one-line comment above any new pattern the student has not seen before, saying what it is for.
+- Do not add `//` comments to the code in this project. Explain any new pattern to the student in chat instead.
 - After making a change, give a short "how to explain this" summary the student could say out loud.
 - If the student says they do not understand something, rewrite it more simply instead of explaining it more.
 
@@ -55,7 +55,7 @@ Level:
 - Plain `class` page objects with getters and `async` methods. ES module `import` / `export default`. `async` / `await`, `const`, template literals and simple `for` loops are all in use.
 - Small helper methods that take a parameter are fine (`headerCell(headerName)`, `savedCaseType(name)`).
 - Constants for repeated values go at the top of the spec file (for example `const NAME_MAX = 75`).
-- Specs run in order and share one logged-in session. The first `it` logs in and later tests depend on it. (`loginTest.js` uses `beforeEach` instead because it tests the login page itself.) Leave comments out unless something is not obvious.
+- Specs run in order and share one logged-in session. The first `it` logs in and later tests depend on it. (`loginTest.js` uses `beforeEach` instead because it tests the login page itself.)
 
 Format:
 
