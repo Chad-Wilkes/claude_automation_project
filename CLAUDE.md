@@ -26,7 +26,7 @@ Test cases live in Jira project **MTQA**, issues **MTQA-6715 to MTQA-6742** (28 
 - `wdio.conf.js` – config (specs glob is `./test/specs/**/*.js`, Mocha, spec reporter).
 - `test/pageobjects/` – one class per page, extends `BasePage` (`base.js`), exported as `export default new ClassName()`.
 - `test/specs/` – spec files named `<area>Test.js` (for example `navTest.js`, `clientsTest.js`, `casesTest.js`, `insightsTest.js`).
-- New page objects: `nav.js`, `clients.js`, `cases.js`, `insights.js`.
+- Page objects for this project: `sideNav.js`, `clients.js`, `cases.js`, `insights.js`, `dashboard.js`, `templates.js`, `accountSettings.js`.
 
 ## Code conventions (match the existing files)
 
@@ -36,7 +36,6 @@ Test cases live in Jira project **MTQA**, issues **MTQA-6715 to MTQA-6742** (28 
 - Import `$` / `expect` from `@wdio/globals`. Always `await` every command. No `browser.pause()`; rely on WebdriverIO auto-waiting and `expect-webdriverio` matchers.
 - Specs use `describe` / `it`. Put the Jira key at the start of each test title, for example `it('MTQA-6715 should open the Cases page from the sidebar', ...)`, so every test traces back to its ticket.
 - **Every step of every Jira test case must be automated.** Keep test steps in the same order as the ticket's Test Steps and assert each item in its Expected Test Step Results.
-- Four tickets (MTQA-6723, 6727, 6738, 6740) are still marked Manual in Jira until their expected results are recorded. Automate them once those are confirmed.
 
 ## Coding level and style (from the earlier project this was cloned from)
 
