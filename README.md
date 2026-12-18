@@ -37,4 +37,5 @@ export const TEST_PASS = 'your-password'
 
 - The tests are read-only. They do not create, edit or delete any data, and they restore the app to the state they found it in.
 - MTQA-6723 and MTQA-6727 expect an empty-state message after a search with no matches. The app shows none, so those tests check that no rows and no error appear.
-- The tickets name the environment "MTECH QA - Scale", but the app logs in to "MTECH QA - Growth".
+- The test plan names the environment "MTECH QA - Scale", and the app shows the account "MTECH QA - Growth" after login. The test plan treats these as separate things, and the tests do not depend on either name.
+- The tickets say "Chrome macOS". These tests were run on Chrome on Windows.
