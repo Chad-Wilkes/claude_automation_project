@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, browser } from '@wdio/globals'
 import BasePage from './base.js';
 
 class LoginPage extends BasePage {
@@ -15,10 +15,19 @@ class LoginPage extends BasePage {
         return $('[data-testid="login-submit"]');
     }
 
+    get dashboardExpect () {
+        return $('[data-testid="vert-nav-dashboard"]');
+    }
+
     async login (username, password) {
         await this.inputUsername.setValue(username);
         await this.inputPassword.setValue(password);
         await this.btnSubmit.click();
+
+        // If the dashboard has not loaded in time, refresh the page once
+        if (!(await this.dashboardExpect.waitForExist().catch(() => false))) {
+            await browser.refresh();
+        }
     }
 
     homePage () {
